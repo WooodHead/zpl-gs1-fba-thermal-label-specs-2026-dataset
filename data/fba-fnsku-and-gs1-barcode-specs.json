@@ -1,0 +1,286 @@
+{
+  "dataset": "fba-fnsku-and-gs1-barcode-specs-2026",
+  "version": "1.0.0",
+  "updated": "2026-12-15",
+  "license": "MIT",
+  "interactive_workbench": "https://tradeprofit.windseed.app/tools/zpl-label-workbench",
+  "amazon_fba_fnsku": {
+    "symbology": "Code 128A (preferred for uppercase alphanumeric FNSKUs starting with X00 or B0) or Code 128B",
+    "typical_fnsku_length_chars": 10,
+    "code128_module_count_10char": 145,
+    "code128_module_formula": "11 (Start A/B) + 11 * N (data chars) + 11 (Mod-103 check) + 13 (Stop) = 11*N + 35",
+    "label_dimensions_allowed_in": {
+      "min": [
+        1.0,
+        2.0
+      ],
+      "max": [
+        2.0,
+        3.0
+      ]
+    },
+    "popular_thermal_rolls_in": [
+      "2.25 x 1.25",
+      "2.00 x 1.00",
+      "3.00 x 1.00"
+    ],
+    "popular_laser_sheet": "Avery 5160 / 8160 (30-up US Letter, 2.625 x 1.0 in cells)",
+    "quiet_zone_requirements": {
+      "left_right_min_in": 0.25,
+      "left_right_min_mm": 6.35,
+      "top_bottom_min_in": 0.125,
+      "top_bottom_min_mm": 3.175,
+      "iso_15417_min_modules_per_side": 10
+    },
+    "required_human_readable_elements": [
+      "FNSKU string (e.g., X003K9P2L7)",
+      "Product title / short SKU description",
+      "Condition (e.g., New)"
+    ],
+    "recommended_dpi": 300,
+    "acceptable_203_dpi_rule": "203 DPI is reliable only when ^BY2 (9.85 mil / 0.250 mm) is used on crisp direct-thermal stock and quiet zones >= 0.25 in are preserved.",
+    "bar_width_fit_matrix": [
+      {
+        "label_size_in": "2.25 x 1.25",
+        "dpi": 203,
+        "label_width_dots": 457,
+        "by_module_dots": 2,
+        "x_dimension_mil": 9.85,
+        "x_dimension_mm": 0.25,
+        "bars_width_dots": 290,
+        "bars_width_in": 1.429,
+        "side_margin_each_dots": 83,
+        "side_margin_each_in": 0.409,
+        "passes_025in_quiet_zone": true,
+        "passes_10mil_floor": true,
+        "verdict": "PASS (Standard 203 DPI FBA roll)"
+      },
+      {
+        "label_size_in": "2.25 x 1.25",
+        "dpi": 300,
+        "label_width_dots": 675,
+        "by_module_dots": 2,
+        "x_dimension_mil": 6.67,
+        "x_dimension_mm": 0.169,
+        "bars_width_dots": 290,
+        "bars_width_in": 0.967,
+        "side_margin_each_dots": 192,
+        "side_margin_each_in": 0.64,
+        "passes_025in_quiet_zone": true,
+        "passes_10mil_floor": false,
+        "verdict": "WARNING (6.67 mil X-dimension is too narrow; upgrade to ^BY3 at 300 DPI)"
+      },
+      {
+        "label_size_in": "2.25 x 1.25",
+        "dpi": 300,
+        "label_width_dots": 675,
+        "by_module_dots": 3,
+        "x_dimension_mil": 10.0,
+        "x_dimension_mm": 0.254,
+        "bars_width_dots": 435,
+        "bars_width_in": 1.45,
+        "side_margin_each_dots": 120,
+        "side_margin_each_in": 0.4,
+        "passes_025in_quiet_zone": true,
+        "passes_10mil_floor": true,
+        "verdict": "PASS (Optimal Amazon 300 DPI FBA roll)"
+      },
+      {
+        "label_size_in": "2.00 x 1.00",
+        "dpi": 203,
+        "label_width_dots": 406,
+        "by_module_dots": 2,
+        "x_dimension_mil": 9.85,
+        "x_dimension_mm": 0.25,
+        "bars_width_dots": 290,
+        "bars_width_in": 1.429,
+        "side_margin_each_dots": 58,
+        "side_margin_each_in": 0.286,
+        "passes_025in_quiet_zone": true,
+        "passes_10mil_floor": true,
+        "verdict": "PASS (Tight 0.036 in tolerance; center precisely)"
+      },
+      {
+        "label_size_in": "2.00 x 1.00",
+        "dpi": 300,
+        "label_width_dots": 600,
+        "by_module_dots": 3,
+        "x_dimension_mil": 10.0,
+        "x_dimension_mm": 0.254,
+        "bars_width_dots": 435,
+        "bars_width_in": 1.45,
+        "side_margin_each_dots": 82,
+        "side_margin_each_in": 0.273,
+        "passes_025in_quiet_zone": true,
+        "passes_10mil_floor": true,
+        "verdict": "PASS (Tight 0.023 in tolerance; center precisely)"
+      }
+    ],
+    "unit_cost_per_1000_labels_usd_2026": [
+      {
+        "method": "Direct Thermal Roll (2.25x1.25 in, 1,000 labels/roll)",
+        "media_cost_usd": 7.5,
+        "toner_or_ribbon_cost_usd": 0.0,
+        "waste_and_reprint_rate_pct": 1.5,
+        "effective_consumables_per_1000_usd": 7.61,
+        "operator_peel_speed_labels_per_hr": 900,
+        "best_for": "Daily FBA prep >= 300 units/month"
+      },
+      {
+        "method": "Laser Printer + Avery 5160 30-Up Letter Sheets (34 sheets)",
+        "media_cost_usd": 14.9,
+        "toner_or_ribbon_cost_usd": 1.35,
+        "waste_and_reprint_rate_pct": 8.0,
+        "effective_consumables_per_1000_usd": 17.55,
+        "operator_peel_speed_labels_per_hr": 520,
+        "best_for": "Low-volume sellers < 200 units/month without thermal hardware"
+      },
+      {
+        "method": "Thermal Transfer Roll + Wax/Resin Ribbon (2.25x1.25 in)",
+        "media_cost_usd": 8.8,
+        "toner_or_ribbon_cost_usd": 2.6,
+        "waste_and_reprint_rate_pct": 1.5,
+        "effective_consumables_per_1000_usd": 11.57,
+        "operator_peel_speed_labels_per_hr": 900,
+        "best_for": "Long-storage FBA inventory (>12 months), high-heat warehouses, chemical/cosmetic poly stock"
+      }
+    ]
+  },
+  "code_128_iso_15417_rules": {
+    "standard": "ISO/IEC 15417 (Code 128) & ISO/IEC 15416 (1D Print Quality Verification)",
+    "module_structure": {
+      "start_code_modules": 11,
+      "data_char_subset_a_or_b_modules": 11,
+      "data_pair_subset_c_modules": 11,
+      "fnc1_modules": 11,
+      "mod_103_check_char_modules": 11,
+      "stop_pattern_modules": 13,
+      "min_quiet_zone_each_side_modules": 10
+    },
+    "x_dimension_floors": {
+      "amazon_fba_recommended_min_mil": 10.0,
+      "amazon_fba_recommended_min_mm": 0.254,
+      "parcel_carrier_usps_impb_min_mil": 10.0,
+      "parcel_carrier_usps_impb_max_mil": 21.0,
+      "gs1_128_trade_item_min_mm": 0.495,
+      "gs1_128_logistics_pallet_min_mm": 0.495,
+      "gs1_128_logistics_pallet_target_mm": 0.5,
+      "gs1_128_logistics_pallet_max_mm": 0.94
+    },
+    "ansi_iso_15416_grades": [
+      {
+        "letter": "A",
+        "numeric_min": 3.5,
+        "numeric_max": 4.0,
+        "status": "Optimal for high-speed automated sortation"
+      },
+      {
+        "letter": "B",
+        "numeric_min": 2.5,
+        "numeric_max": 3.4,
+        "status": "Required minimum by major retail DCs and Amazon Vendor Central"
+      },
+      {
+        "letter": "C",
+        "numeric_min": 1.5,
+        "numeric_max": 2.4,
+        "status": "GS1 General Specifications absolute floor for logistics labels"
+      },
+      {
+        "letter": "D",
+        "numeric_min": 0.5,
+        "numeric_max": 1.4,
+        "status": "High risk of non-read / chargeback"
+      },
+      {
+        "letter": "F",
+        "numeric_min": 0.0,
+        "numeric_max": 0.4,
+        "status": "Fail \u2014 unreadable or invalid check digit"
+      }
+    ]
+  },
+  "gs1_128_sscc18_pallet_spec": {
+    "application_identifier": "00",
+    "human_readable_prefix": "(00)",
+    "total_sscc_digits": 18,
+    "total_encoded_digits_with_ai": 20,
+    "structure": [
+      {
+        "segment": "Extension Digit",
+        "digits": 1,
+        "values": "0-9 (0=case/carton, 1=pallet/unit load commonly used)"
+      },
+      {
+        "segment": "GS1 Company Prefix",
+        "digits": "7-10",
+        "values": "Assigned by local GS1 Member Organization (e.g., GS1 US)"
+      },
+      {
+        "segment": "Serial Reference",
+        "digits": "6-9",
+        "values": "Company-assigned unique serial (Company Prefix + Serial Reference = 16 digits)"
+      },
+      {
+        "segment": "Check Digit",
+        "digits": 1,
+        "values": "GS1 Modulo-10 check digit calculated over the preceding 17 digits with alternating weights 3, 1 from right"
+      }
+    ],
+    "code128c_modules": {
+      "start_c": 11,
+      "fnc1": 11,
+      "digit_pairs_10x11": 110,
+      "mod103_check": 11,
+      "stop": 13,
+      "bars_total_modules": 156,
+      "total_with_20_quiet_modules": 176
+    },
+    "zpl2_encoding_syntax": "^BY4,3,260^FO94,880^BCN,260,Y,N,N,N^FD>;>800006141411234567890^FS",
+    "zpl2_encoding_notes": ">; invokes Code 128 Subset C (double-density numeric pairs) and >8 emits the mandatory FNC1 character immediately after Start C.",
+    "minimum_bar_height_mm": 32.0,
+    "minimum_bar_height_in": 1.26,
+    "minimum_bar_height_dots_203dpi": 256,
+    "minimum_bar_height_dots_300dpi": 378,
+    "minimum_by_203dpi": 4,
+    "minimum_by_300dpi": 6,
+    "common_logistics_ais": [
+      {
+        "ai": "00",
+        "name": "SSCC-18",
+        "format": "N2+N18 (fixed)",
+        "example": "00006141411234567890"
+      },
+      {
+        "ai": "01",
+        "name": "GTIN-14",
+        "format": "N2+N14 (fixed)",
+        "example": "0110614141000422"
+      },
+      {
+        "ai": "10",
+        "name": "Batch or Lot Number",
+        "format": "N2+X..20 (variable, FNC1 terminated if followed)",
+        "example": "10LOT2026A"
+      },
+      {
+        "ai": "17",
+        "name": "Expiration Date (YYMMDD)",
+        "format": "N2+N6 (fixed)",
+        "example": "17271231"
+      },
+      {
+        "ai": "37",
+        "name": "Count of Trade Items",
+        "format": "N2+N..8 (variable, FNC1 terminated if followed)",
+        "example": "3724"
+      },
+      {
+        "ai": "420",
+        "name": "Ship-To Postal Code (Single Authority)",
+        "format": "N3+X..20 (variable)",
+        "example": "42090210"
+      }
+    ]
+  }
+}

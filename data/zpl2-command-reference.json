@@ -1,0 +1,776 @@
+{
+  "dataset": "zpl2-command-reference-2026",
+  "version": "1.0.0",
+  "updated": "2026-12-15",
+  "license": "MIT",
+  "command_count": 22,
+  "interactive_workbench": "https://tradeprofit.windseed.app/tools/zpl-label-workbench",
+  "commands": [
+    {
+      "command": "^XA",
+      "name": "Start Format",
+      "category": "format_control",
+      "syntax": "^XA",
+      "dpi_dependent": false,
+      "parameters": [],
+      "example": "^XA",
+      "common_mistakes": [
+        "Sending raw label fields without a leading ^XA causes the printer to silently ignore commands.",
+        "Placing UTF-8 BOM (EF BB BF) bytes before ^XA can break strict raw TCP/9100 printer parsers."
+      ]
+    },
+    {
+      "command": "^XZ",
+      "name": "End Format",
+      "category": "format_control",
+      "syntax": "^XZ",
+      "dpi_dependent": false,
+      "parameters": [],
+      "example": "^XZ",
+      "common_mistakes": [
+        "Omitting ^XZ leaves the label queued in printer RAM without feeding or printing.",
+        "Leaving unclosed ^FD data without ^FS before ^XZ drops the final barcode or text line."
+      ]
+    },
+    {
+      "command": "^FO",
+      "name": "Field Origin (Top-Left Anchor)",
+      "category": "positioning",
+      "syntax": "^FOx,y,z",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "x",
+          "type": "integer (dots)",
+          "default": 0,
+          "range": "0-32000",
+          "description": "Horizontal offset from left margin in dots."
+        },
+        {
+          "name": "y",
+          "type": "integer (dots)",
+          "default": 0,
+          "range": "0-32000",
+          "description": "Vertical offset from top margin in dots."
+        },
+        {
+          "name": "z",
+          "type": "enum (0|1|2)",
+          "default": 0,
+          "range": "0=left, 1=right, 2=auto",
+          "description": "Optional justification anchor (firmware V60.14+)."
+        }
+      ],
+      "example": "^FO32,48^A0N,36,36^FDPRIORITY MAIL^FS",
+      "common_mistakes": [
+        "Printing a 203 DPI ^FO layout unmodified on a 300 DPI printer shrinks coordinates to 67.7% and clusters the entire label into the top-left quadrant.",
+        "Forgetting barcode quiet zones by placing ^FO0,y directly at X=0 clips the left quiet zone and prevents scanning."
+      ]
+    },
+    {
+      "command": "^FT",
+      "name": "Field Typeset (Baseline Anchor)",
+      "category": "positioning",
+      "syntax": "^FTx,y,z",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "x",
+          "type": "integer (dots)",
+          "default": "previous position",
+          "range": "0-32000",
+          "description": "Horizontal baseline start in dots."
+        },
+        {
+          "name": "y",
+          "type": "integer (dots)",
+          "default": "previous position",
+          "range": "0-32000",
+          "description": "Vertical baseline position (bottom of text/barcode, not top-left)."
+        },
+        {
+          "name": "z",
+          "type": "enum (0|1|2)",
+          "default": 0,
+          "range": "0=left, 1=right, 2=auto",
+          "description": "Optional justification anchor."
+        }
+      ],
+      "example": "^FT40,120^A0N,42,42^FDSHIP TO:^FS",
+      "common_mistakes": [
+        "Confusing ^FT (bottom baseline) with ^FO (top-left): setting ^FT40,10 pushes text above Y=0 and clips the top of glyphs.",
+        "Mixing ^FT and ^FO inside automated DPI scalers without respecting baseline vs. top-left bounding boxes shifts rotated text."
+      ]
+    },
+    {
+      "command": "^PW",
+      "name": "Print Width",
+      "category": "media_setup",
+      "syntax": "^PWa",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "a",
+          "type": "integer (dots)",
+          "default": "last saved width",
+          "range": "2 to printhead width",
+          "description": "Label print width in dots (e.g., 812 for 4 in at 203 DPI, 1200 at 300 DPI)."
+        }
+      ],
+      "example": "^PW812",
+      "common_mistakes": [
+        "Omitting ^PW relies on whatever width was previously printed on the shared warehouse printer, clipping 4x6 labels after a 2.25x1.25 FBA run.",
+        "Using ^PW812 on 100 mm metric stock (800 dots at 8 dpmm) pushes right-justified fields 12 dots past the liner edge."
+      ]
+    },
+    {
+      "command": "^LL",
+      "name": "Label Length",
+      "category": "media_setup",
+      "syntax": "^LLy",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "y",
+          "type": "integer (dots)",
+          "default": "calibrated sensor length",
+          "range": "1-32000",
+          "description": "Label height in dots (e.g., 1218 for 6 in at 203 DPI, 1800 at 300 DPI)."
+        }
+      ],
+      "example": "^LL1218",
+      "common_mistakes": [
+        "On continuous media without gap marks, omitting ^LL causes runaway feeds or truncated bottom barcodes.",
+        "Setting ^LL larger than physical die-cut stock causes the printer to feed blank skip labels between every order."
+      ]
+    },
+    {
+      "command": "^A0",
+      "name": "Scalable Bitmapped Font 0 (Helvetica-Style Condensed)",
+      "category": "typography",
+      "syntax": "^A0o,h,w",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "o",
+          "type": "enum (N|R|I|B)",
+          "default": "N",
+          "range": "N=0 deg, R=90 deg CW, I=180 deg, B=270 deg",
+          "description": "Field orientation."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": "last ^CF height",
+          "range": "10-32000",
+          "description": "Character cell height in dots."
+        },
+        {
+          "name": "w",
+          "type": "integer (dots)",
+          "default": "proportional to h",
+          "range": "10-32000",
+          "description": "Character width in dots; omit to keep natural aspect ratio."
+        }
+      ],
+      "example": "^A0N,28,26",
+      "common_mistakes": [
+        "Using tiny dot heights (h < 18 at 203 DPI) produces illegible blurred tracking numbers on direct thermal paper.",
+        "Hard-coding ^A0N,24,24 for both 203 and 300 DPI makes 300 DPI text 32% smaller."
+      ]
+    },
+    {
+      "command": "^CF",
+      "name": "Change Alphanumeric Default Font",
+      "category": "typography",
+      "syntax": "^CFf,h,w",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "f",
+          "type": "char (A-Z, 0-9)",
+          "default": "A",
+          "range": "0 (scalable) or A-Z built-in",
+          "description": "Default font identifier applied to subsequent fields without ^A."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": 9,
+          "range": "0-32000",
+          "description": "Default character height in dots."
+        },
+        {
+          "name": "w",
+          "type": "integer (dots)",
+          "default": 5,
+          "range": "0-32000",
+          "description": "Default character width in dots."
+        }
+      ],
+      "example": "^CF0,28",
+      "common_mistakes": [
+        "Assuming ^CF resets between labels on the same roll: ^CF persists until changed again or reset, so always declare ^CF0,... near the top of every label format.",
+        "Omitting width when using bitmap fonts A-H produces unexpected aspect ratios compared to scalable font 0."
+      ]
+    },
+    {
+      "command": "^FD",
+      "name": "Field Data",
+      "category": "data",
+      "syntax": "^FDa",
+      "dpi_dependent": false,
+      "parameters": [
+        {
+          "name": "a",
+          "type": "string",
+          "default": "",
+          "range": "up to 3072 bytes",
+          "description": "Payload string printed by the active text, barcode, or 2D symbol command."
+        }
+      ],
+      "example": "^FDX003K9P2L7^FS",
+      "common_mistakes": [
+        "Unescaped caret (^) or tilde (~) characters in customer names or SKUs terminate ^FD prematurely and inject ZPL commands (ZPL injection vulnerability).",
+        "Forgetting ^CI28 (UTF-8 encoding) before ^FD turns accented European street addresses into garbled Code Page 850 glyphs."
+      ]
+    },
+    {
+      "command": "^FS",
+      "name": "Field Separator",
+      "category": "data",
+      "syntax": "^FS",
+      "dpi_dependent": false,
+      "parameters": [],
+      "example": "^FO24,24^FDOrder #48291^FS",
+      "common_mistakes": [
+        "Missing ^FS after ^GB graphic boxes or ^FD strings merges the next command into the previous field and drops elements.",
+        "Trailing spaces before ^FS inside barcode fields encode literal trailing spaces into Code 128 barcodes and break WMS scans."
+      ]
+    },
+    {
+      "command": "^GB",
+      "name": "Graphic Box / Horizontal & Vertical Rules",
+      "category": "graphics",
+      "syntax": "^GBw,h,t,c,r",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "w",
+          "type": "integer (dots)",
+          "default": "t",
+          "range": "1-32000",
+          "description": "Box width in dots."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": "t",
+          "range": "1-32000",
+          "description": "Box height in dots."
+        },
+        {
+          "name": "t",
+          "type": "integer (dots)",
+          "default": 1,
+          "range": "1-32000",
+          "description": "Border thickness in dots; set t >= min(w,h) for a solid filled rectangle."
+        },
+        {
+          "name": "c",
+          "type": "enum (B|W)",
+          "default": "B",
+          "range": "B=black, W=white",
+          "description": "Line color."
+        },
+        {
+          "name": "r",
+          "type": "integer (0-8)",
+          "default": 0,
+          "range": "0=square to 8=maximum corner rounding",
+          "description": "Corner-rounding index."
+        }
+      ],
+      "example": "^FO24,180^GB764,4,4^FS",
+      "common_mistakes": [
+        "Drawing a 1-dot horizontal line on 300/600 DPI prints almost invisibly thin; scale rule thickness to >= 3 dots at 203 DPI or >= 4 dots at 300 DPI.",
+        "Setting t > w or t > h when intending a hollow border creates a solid black filled box that obscures text underneath."
+      ]
+    },
+    {
+      "command": "^GC",
+      "name": "Graphic Circle",
+      "category": "graphics",
+      "syntax": "^GCd,t,c",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "d",
+          "type": "integer (dots)",
+          "default": 3,
+          "range": "3-4095",
+          "description": "Circle diameter in dots."
+        },
+        {
+          "name": "t",
+          "type": "integer (dots)",
+          "default": 1,
+          "range": "1-4095",
+          "description": "Border thickness in dots."
+        },
+        {
+          "name": "c",
+          "type": "enum (B|W)",
+          "default": "B",
+          "range": "B=black, W=white",
+          "description": "Border color."
+        }
+      ],
+      "example": "^FO660,36^GC96,6,B^FS",
+      "common_mistakes": [
+        "Forgetting that ^FO positions the bounding square top-left of the circle, not its center.",
+        "Exceeding d=4095 dots on 600 DPI printers fails silently on older firmware."
+      ]
+    },
+    {
+      "command": "^FR",
+      "name": "Field Reverse Print",
+      "category": "graphics",
+      "syntax": "^FR",
+      "dpi_dependent": false,
+      "parameters": [],
+      "example": "^FO24,24^GB764,64,64^FS^FO40,38^A0N,40,40^FR^FDEXPRESS AIR^FS",
+      "common_mistakes": [
+        "Placing ^FR before the background ^GB instead of inside the foreground text field turns the background invisible instead of white-on-black.",
+        "Applying ^FR to a linear barcode creates inverted white bars on black background, which fails standard laser and imager carrier scanners."
+      ]
+    },
+    {
+      "command": "^FB",
+      "name": "Field Block (Word Wrap & Alignment)",
+      "category": "typography",
+      "syntax": "^FBa,b,c,d,e",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "a",
+          "type": "integer (dots)",
+          "default": 0,
+          "range": "0 to label width",
+          "description": "Maximum text block width in dots."
+        },
+        {
+          "name": "b",
+          "type": "integer (lines)",
+          "default": 1,
+          "range": "1-9999",
+          "description": "Maximum number of wrapped lines before truncation."
+        },
+        {
+          "name": "c",
+          "type": "integer (dots)",
+          "default": 0,
+          "range": "-9999 to 9999",
+          "description": "Extra vertical spacing between lines in dots."
+        },
+        {
+          "name": "d",
+          "type": "enum (L|C|R|J)",
+          "default": "L",
+          "range": "L=left, C=center, R=right, J=justified",
+          "description": "Text justification."
+        },
+        {
+          "name": "e",
+          "type": "integer (dots)",
+          "default": 0,
+          "range": "0-9999",
+          "description": "Hanging indent for lines 2+."
+        }
+      ],
+      "example": "^FO36,162^A0N,22,22^FB385,2,2,L,0^FDStainless Steel Travel Mug 16oz Matte Black^FS",
+      "common_mistakes": [
+        "Using \\& line breaks inside ^FB without setting b >= number of lines causes subsequent lines to overwrite each other on the last line!",
+        "Setting a=0 collapses the block so text prints on top of itself in a single column."
+      ]
+    },
+    {
+      "command": "^BY",
+      "name": "Barcode Field Default (Module Width & Ratio)",
+      "category": "barcode_config",
+      "syntax": "^BYw,r,h",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "w",
+          "type": "integer (dots)",
+          "default": 2,
+          "range": "1-10",
+          "description": "Narrow bar width (X-dimension) in dots. 2 dots = 9.85 mil @ 203 DPI, 6.67 mil @ 300 DPI."
+        },
+        {
+          "name": "r",
+          "type": "float",
+          "default": 3.0,
+          "range": "2.0-3.0 (0.1 increments)",
+          "description": "Wide-to-narrow bar ratio (ignored by fixed-ratio symbologies like Code 128, EAN, UPC)."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": 10,
+          "range": "1-32000",
+          "description": "Default barcode height in dots."
+        }
+      ],
+      "example": "^BY2,3,90",
+      "common_mistakes": [
+        "Keeping ^BY2 when upgrading a printer from 203 DPI (9.85 mil) to 300 DPI shrinks the X-dimension to 6.67 mil, causing FBA and parcel conveyor scan rejections.",
+        "Using ^BY4 on a 203 DPI GS1 pallet label works (19.70 mil), but naively scaling 4 * 1.478 -> 5 dots at 300 DPI yields 16.67 mil (0.423 mm), violating the 0.495 mm GS1 pallet minimum (must use ^BY6)."
+      ]
+    },
+    {
+      "command": "^BC",
+      "name": "Code 128 Barcode (Subsets A, B, C & GS1-128)",
+      "category": "barcode_1d",
+      "syntax": "^BCo,h,f,g,e,m",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "o",
+          "type": "enum (N|R|I|B)",
+          "default": "N",
+          "range": "N/R/I/B",
+          "description": "Barcode orientation."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": "^BY height",
+          "range": "1-32000",
+          "description": "Bar height in dots."
+        },
+        {
+          "name": "f",
+          "type": "enum (Y|N)",
+          "default": "Y",
+          "range": "Y/N",
+          "description": "Print human-readable interpretation line."
+        },
+        {
+          "name": "g",
+          "type": "enum (Y|N)",
+          "default": "N",
+          "range": "Y/N",
+          "description": "Print interpretation line above barcode instead of below."
+        },
+        {
+          "name": "e",
+          "type": "enum (Y|N)",
+          "default": "N",
+          "range": "Y/N",
+          "description": "UCC check digit (legacy; use m=N with explicit >8 FNC1 for modern GS1-128)."
+        },
+        {
+          "name": "m",
+          "type": "enum (N|U|A|D)",
+          "default": "N",
+          "range": "N=manual, U=UCC case, A=auto, D=UCC/EAN",
+          "description": "Encoding mode."
+        }
+      ],
+      "example": "^BY4,3,260^FO94,880^BCN,260,Y,N,N,N^FD>;>800006141411234567890^FS",
+      "common_mistakes": [
+        "Omitting the >8 (FNC1) invocation right after >; (Start C) produces a plain Code 128 barcode instead of a valid GS1-128 symbol\u2014rejected by Walmart/Amazon EDI receivers.",
+        "Putting literal parentheses '(00)' inside ^FD with Start C encodes invalid ASCII instead of FNC1 GS1 AIs; print human-readable parentheses via a separate text field or mode D."
+      ]
+    },
+    {
+      "command": "^B3",
+      "name": "Code 39 Barcode",
+      "category": "barcode_1d",
+      "syntax": "^B3o,e,h,f,g",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "o",
+          "type": "enum (N|R|I|B)",
+          "default": "N",
+          "range": "N/R/I/B",
+          "description": "Orientation."
+        },
+        {
+          "name": "e",
+          "type": "enum (Y|N)",
+          "default": "N",
+          "range": "Y/N",
+          "description": "Mod-43 check digit."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": "^BY height",
+          "range": "1-32000",
+          "description": "Bar height in dots."
+        },
+        {
+          "name": "f",
+          "type": "enum (Y|N)",
+          "default": "Y",
+          "range": "Y/N",
+          "description": "Print interpretation line."
+        },
+        {
+          "name": "g",
+          "type": "enum (Y|N)",
+          "default": "N",
+          "range": "Y/N",
+          "description": "Print interpretation line above."
+        }
+      ],
+      "example": "^BY2,2.5,80^FO48,60^B3N,N,80,Y,N^FDWH-A04-B12^FS",
+      "common_mistakes": [
+        "Using Code 39 for Amazon FBA FNSKU labels instead of Code 128 produces bars ~35% wider and overflows 2x1 and 2.25x1.25 stock.",
+        "Passing lowercase characters in ^FD fails standard Code 39 (only uppercase A-Z, 0-9, and - . $ / + % space are valid)."
+      ]
+    },
+    {
+      "command": "^BE",
+      "name": "EAN-13 Barcode",
+      "category": "barcode_1d",
+      "syntax": "^BEo,h,f,g",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "o",
+          "type": "enum (N|R|I|B)",
+          "default": "N",
+          "range": "N/R/I/B",
+          "description": "Orientation."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": "^BY height",
+          "range": "1-32000",
+          "description": "Bar height in dots."
+        },
+        {
+          "name": "f",
+          "type": "enum (Y|N)",
+          "default": "Y",
+          "range": "Y/N",
+          "description": "Print interpretation line."
+        },
+        {
+          "name": "g",
+          "type": "enum (Y|N)",
+          "default": "N",
+          "range": "Y/N",
+          "description": "Print interpretation line above."
+        }
+      ],
+      "example": "^BY2,3,110^FO80,60^BEN,110,Y,N^FD400638133393^FS",
+      "common_mistakes": [
+        "Passing 13 digits with a wrong check digit: Zebra recalculates/overrides the 13th digit from the first 12 digits, masking upstream ERP data bugs.",
+        "Setting X-dimension below 0.264 mm (80% GS1 magnification, ^BY2 at 203 DPI is 0.250 mm\u2014slightly undersized for strict retail POS verifiers; use 300 DPI ^BY3 = 0.254 mm or ^BY4 = 0.339 mm)."
+      ]
+    },
+    {
+      "command": "^BU",
+      "name": "UPC-A Barcode",
+      "category": "barcode_1d",
+      "syntax": "^BUo,h,f,g,e",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "o",
+          "type": "enum (N|R|I|B)",
+          "default": "N",
+          "range": "N/R/I/B",
+          "description": "Orientation."
+        },
+        {
+          "name": "h",
+          "type": "integer (dots)",
+          "default": "^BY height",
+          "range": "1-32000",
+          "description": "Bar height in dots."
+        },
+        {
+          "name": "f",
+          "type": "enum (Y|N)",
+          "default": "Y",
+          "range": "Y/N",
+          "description": "Print interpretation line."
+        },
+        {
+          "name": "g",
+          "type": "enum (Y|N)",
+          "default": "N",
+          "range": "Y/N",
+          "description": "Print interpretation line above."
+        },
+        {
+          "name": "e",
+          "type": "enum (Y|N)",
+          "default": "Y",
+          "range": "Y/N",
+          "description": "Print check digit."
+        }
+      ],
+      "example": "^BY2,3,110^FO80,60^BUN,110,Y,N,Y^FD01234567890^FS",
+      "common_mistakes": [
+        "Supplying 12 digits where the 12th check digit disagrees with GS1 Mod-10 causes Zebra to compute its own 12th digit.",
+        "Truncating bar height below 0.80 in (162 dots @ 203 DPI) hurts omnidirectional supermarket scanner read rates."
+      ]
+    },
+    {
+      "command": "^BQ",
+      "name": "QR Code 2D Symbol",
+      "category": "barcode_2d",
+      "syntax": "^BQa,b,c,d,e",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "a",
+          "type": "enum (N)",
+          "default": "N",
+          "range": "N only",
+          "description": "Orientation (ZPL QR ignores rotation parameter)."
+        },
+        {
+          "name": "b",
+          "type": "enum (1|2)",
+          "default": 2,
+          "range": "1=original, 2=enhanced (recommended)",
+          "description": "QR model."
+        },
+        {
+          "name": "c",
+          "type": "integer",
+          "default": "3 (203 dpi) / 4 (300 dpi)",
+          "range": "1-10",
+          "description": "Magnification factor (dots per QR module)."
+        },
+        {
+          "name": "d",
+          "type": "enum (H|Q|M|L)",
+          "default": "Q",
+          "range": "H=30%, Q=25%, M=15%, L=7%",
+          "description": "Error correction level."
+        },
+        {
+          "name": "e",
+          "type": "integer (0-7)",
+          "default": 7,
+          "range": "0-7",
+          "description": "Mask value."
+        }
+      ],
+      "example": "^FO24,22^BQN,2,5^FDMA,https://tradeprofit.windseed.app/tools/zpl-label-workbench^FS",
+      "common_mistakes": [
+        "Forgetting the mandatory 3-character switch prefix inside ^FD (e.g., 'MA,' for Medium EC + Automatic input or 'QA,' for Quartile EC) strips the first 3 characters of your actual URL or asset ID!",
+        "Setting magnification c=1 or c=2 on a 300/600 DPI printer makes modules too small for smartphone cameras in warehouse lighting."
+      ]
+    },
+    {
+      "command": "^GFA",
+      "name": "Graphic Field (ASCII Hex / Compressed Bitmap)",
+      "category": "graphics",
+      "syntax": "^GFA,b,c,d,data",
+      "dpi_dependent": true,
+      "parameters": [
+        {
+          "name": "format",
+          "type": "enum (A|B|C)",
+          "default": "A",
+          "range": "A=ASCII hex, B=binary, C=compressed binary",
+          "description": "Bitmap encoding format."
+        },
+        {
+          "name": "b",
+          "type": "integer (bytes)",
+          "default": null,
+          "range": "1-99999",
+          "description": "Binary byte count."
+        },
+        {
+          "name": "c",
+          "type": "integer (bytes)",
+          "default": null,
+          "range": "1-99999",
+          "description": "Total uncompressed graphic byte count (bytes_per_row * height_dots)."
+        },
+        {
+          "name": "d",
+          "type": "integer (bytes)",
+          "default": null,
+          "range": "1-99999",
+          "description": "Bytes per row = ceil(width_dots / 8)."
+        },
+        {
+          "name": "data",
+          "type": "hex/Z64 string",
+          "default": null,
+          "range": "ASCII hex, Zebra RLE, or :Z64:...",
+          "description": "Monochrome 1-bit pixel payload."
+        }
+      ],
+      "example": "^FO40,40^GFA,16,16,2,FFFF800180018001800180018001FFFF^FS",
+      "common_mistakes": [
+        "Computing bytes-per-row as floor(width/8) instead of ceil(width/8) skews every row diagonally into unreadable static.",
+        "Scaling coordinates from 203 to 300 DPI without resampling ^GFA bitmaps leaves carrier logos and rasterized PDFs shrunk to 68% size (46% area)."
+      ]
+    },
+    {
+      "command": "^PQ",
+      "name": "Print Quantity",
+      "category": "format_control",
+      "syntax": "^PQq,p,r,o,e",
+      "dpi_dependent": false,
+      "parameters": [
+        {
+          "name": "q",
+          "type": "integer",
+          "default": 1,
+          "range": "1-99999999",
+          "description": "Total quantity of labels to print."
+        },
+        {
+          "name": "p",
+          "type": "integer",
+          "default": 0,
+          "range": "0-99999999",
+          "description": "Pause and cut value (labels printed between pauses)."
+        },
+        {
+          "name": "r",
+          "type": "integer",
+          "default": 0,
+          "range": "0-99999999",
+          "description": "Replicates of each serial number."
+        },
+        {
+          "name": "o",
+          "type": "enum (Y|N)",
+          "default": "N",
+          "range": "Y=override pause count, N=normal",
+          "description": "Override pause count."
+        },
+        {
+          "name": "e",
+          "type": "enum (Y|N)",
+          "default": "Y",
+          "range": "Y/N",
+          "description": "Cut on error label."
+        }
+      ],
+      "example": "^PQ30,0,1,Y",
+      "common_mistakes": [
+        "Leaving ^PQ50 inside a test snippet sent to a live warehouse printer wastes 50 labels immediately.",
+        "Setting p=1 without o=Y pauses the printer after every single label until an operator presses the physical Feed button."
+      ]
+    }
+  ]
+}

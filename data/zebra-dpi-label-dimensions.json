@@ -1,0 +1,603 @@
+{
+  "dataset": "zebra-dpi-label-dimensions-2026",
+  "version": "1.0.0",
+  "updated": "2026-12-15",
+  "license": "MIT",
+  "interactive_workbench": "https://tradeprofit.windseed.app/tools/zpl-label-workbench",
+  "dpi_printhead_pitch": [
+    {
+      "nominal_dpi": 203,
+      "metric_dpmm": 8,
+      "exact_dpi_at_metric_dpmm": 203.2,
+      "dot_pitch_mil": 4.926,
+      "dot_pitch_mm": 0.1251,
+      "by_x_dimension_mils": {
+        "1": 4.93,
+        "2": 9.85,
+        "3": 14.78,
+        "4": 19.7,
+        "5": 24.63,
+        "6": 29.56
+      },
+      "by_x_dimension_mm": {
+        "1": 0.125,
+        "2": 0.25,
+        "3": 0.375,
+        "4": 0.5,
+        "5": 0.626,
+        "6": 0.751
+      },
+      "scale_factor_from_203": 1.0,
+      "common_printers": [
+        "Zebra ZD421d/t (203 dpi)",
+        "Zebra ZP450/ZP505",
+        "Zebra GK420d/GX420d",
+        "Zebra ZT411 (203 dpi)",
+        "Rollo X1038/X1040",
+        "MUNBYN ITPP941"
+      ]
+    },
+    {
+      "nominal_dpi": 300,
+      "metric_dpmm": 12,
+      "exact_dpi_at_metric_dpmm": 304.8,
+      "dot_pitch_mil": 3.333,
+      "dot_pitch_mm": 0.0847,
+      "by_x_dimension_mils": {
+        "1": 3.33,
+        "2": 6.67,
+        "3": 10.0,
+        "4": 13.33,
+        "5": 16.67,
+        "6": 20.0,
+        "7": 23.33,
+        "8": 26.67
+      },
+      "by_x_dimension_mm": {
+        "1": 0.085,
+        "2": 0.169,
+        "3": 0.254,
+        "4": 0.339,
+        "5": 0.423,
+        "6": 0.508,
+        "7": 0.593,
+        "8": 0.677
+      },
+      "scale_factor_from_203": 1.4778,
+      "common_printers": [
+        "Zebra ZD421 (300 dpi)",
+        "Zebra ZD621 (300 dpi)",
+        "Zebra ZT411 (300 dpi)",
+        "Brother QL-1110NWB (300 dpi)"
+      ]
+    },
+    {
+      "nominal_dpi": 600,
+      "metric_dpmm": 24,
+      "exact_dpi_at_metric_dpmm": 609.6,
+      "dot_pitch_mil": 1.667,
+      "dot_pitch_mm": 0.0423,
+      "by_x_dimension_mils": {
+        "1": 1.67,
+        "2": 3.33,
+        "3": 5.0,
+        "4": 6.67,
+        "5": 8.33,
+        "6": 10.0,
+        "7": 11.67,
+        "8": 13.33,
+        "9": 15.0,
+        "10": 16.67,
+        "11": 18.33,
+        "12": 20.0
+      },
+      "by_x_dimension_mm": {
+        "1": 0.042,
+        "2": 0.085,
+        "3": 0.127,
+        "4": 0.169,
+        "5": 0.212,
+        "6": 0.254,
+        "7": 0.296,
+        "8": 0.339,
+        "9": 0.381,
+        "10": 0.423,
+        "11": 0.466,
+        "12": 0.508
+      },
+      "scale_factor_from_203": 2.9557,
+      "common_printers": [
+        "Zebra ZT411 (600 dpi)",
+        "Zebra ZT610 (600 dpi)",
+        "Electronics PCB & medical UDI micro-label printers"
+      ]
+    }
+  ],
+  "avery_5160_30up_letter_geometry": {
+    "template_code": "Avery 5160 / 8160 / 5260 (30-Up US Letter)",
+    "page_size_in": {
+      "width": 8.5,
+      "height": 11.0
+    },
+    "page_size_mm": {
+      "width": 215.9,
+      "height": 279.4
+    },
+    "page_size_pt_72dpi": {
+      "width": 612.0,
+      "height": 792.0
+    },
+    "grid": {
+      "columns": 3,
+      "rows": 10,
+      "labels_per_sheet": 30
+    },
+    "label_in": {
+      "width": 2.625,
+      "height": 1.0
+    },
+    "label_mm": {
+      "width": 66.675,
+      "height": 25.4
+    },
+    "label_pt_72dpi": {
+      "width": 189.0,
+      "height": 72.0
+    },
+    "margins_in": {
+      "top": 0.5,
+      "bottom": 0.5,
+      "left": 0.1875,
+      "right": 0.1875
+    },
+    "margins_mm": {
+      "top": 12.7,
+      "bottom": 12.7,
+      "left": 4.7625,
+      "right": 4.7625
+    },
+    "margins_pt_72dpi": {
+      "top": 36.0,
+      "bottom": 36.0,
+      "left": 13.5,
+      "right": 13.5
+    },
+    "pitch_in": {
+      "horizontal": 2.75,
+      "vertical": 1.0
+    },
+    "gutter_in": {
+      "horizontal": 0.125,
+      "vertical": 0.0
+    },
+    "pitch_pt_72dpi": {
+      "horizontal": 198.0,
+      "vertical": 72.0
+    },
+    "gutter_pt_72dpi": {
+      "horizontal": 9.0,
+      "vertical": 0.0
+    },
+    "fit_to_page_drift_warning": "Browser 'Fit to printable area' typically scales Letter PDFs to 94%-96%, shifting row 10 upward by 0.35-0.45 in and cutting across die-cut seams."
+  },
+  "label_formats": [
+    {
+      "format_id": "shipping_4x6_in",
+      "name": "4x6 in Standard Carrier Shipping Label",
+      "category": "carrier_shipping",
+      "media_type": "direct_thermal_roll_or_fanfold",
+      "width_in": 4.0,
+      "height_in": 6.0,
+      "width_mm": 101.6,
+      "height_mm": 152.4,
+      "typical_use": "UPS, USPS IMpb, FedEx, DHL eCommerce, Shopify, Amazon Buy Shipping",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Most common North American parcel thermal stock; leave >= 0.25 in quiet zone around linear barcodes.",
+      "dots_203_dpi": {
+        "width": 812,
+        "height": 1218
+      },
+      "dots_8_dpmm": {
+        "width": 813,
+        "height": 1219
+      },
+      "dots_300_dpi": {
+        "width": 1200,
+        "height": 1800
+      },
+      "dots_12_dpmm": {
+        "width": 1219,
+        "height": 1829
+      },
+      "dots_600_dpi": {
+        "width": 2400,
+        "height": 3600
+      },
+      "dots_24_dpmm": {
+        "width": 2438,
+        "height": 3658
+      }
+    },
+    {
+      "format_id": "shipping_100x150_mm",
+      "name": "100x150 mm Metric Shipping Label (A6 Thermal)",
+      "category": "carrier_shipping",
+      "media_type": "direct_thermal_roll_or_fanfold",
+      "width_in": 3.937,
+      "height_in": 5.906,
+      "width_mm": 100.0,
+      "height_mm": 150.0,
+      "typical_use": "Royal Mail, DHL Parcel EU, DPD, Evri, Australia Post, EU/UK 3PLs",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "12 dots narrower than US 4x6 at 203 DPI (800 vs 812 dots); US 4x6 ZPL templates with right-edge elements past X=795 clip unless ^PW800 is respected.",
+      "dots_203_dpi": {
+        "width": 799,
+        "height": 1199
+      },
+      "dots_8_dpmm": {
+        "width": 800,
+        "height": 1200
+      },
+      "dots_300_dpi": {
+        "width": 1181,
+        "height": 1772
+      },
+      "dots_12_dpmm": {
+        "width": 1200,
+        "height": 1800
+      },
+      "dots_600_dpi": {
+        "width": 2362,
+        "height": 3544
+      },
+      "dots_24_dpmm": {
+        "width": 2400,
+        "height": 3600
+      }
+    },
+    {
+      "format_id": "shipping_102x152_mm",
+      "name": "102x152 mm Metric Equivalent 4x6 Label",
+      "category": "carrier_shipping",
+      "media_type": "direct_thermal_roll_or_fanfold",
+      "width_in": 4.016,
+      "height_in": 5.984,
+      "width_mm": 102.0,
+      "height_mm": 152.0,
+      "typical_use": "Global cross-border 3PLs printing US carrier ZPL on metric-cut stock",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Closest metric stock match to US 4x6 in (101.6x152.4 mm); avoids clipping standard 812-dot US carrier templates.",
+      "dots_203_dpi": {
+        "width": 815,
+        "height": 1215
+      },
+      "dots_8_dpmm": {
+        "width": 816,
+        "height": 1216
+      },
+      "dots_300_dpi": {
+        "width": 1205,
+        "height": 1795
+      },
+      "dots_12_dpmm": {
+        "width": 1224,
+        "height": 1824
+      },
+      "dots_600_dpi": {
+        "width": 2410,
+        "height": 3590
+      },
+      "dots_24_dpmm": {
+        "width": 2448,
+        "height": 3648
+      }
+    },
+    {
+      "format_id": "pallet_gs1_4x6_in",
+      "name": "4x6 in GS1-128 SSCC-18 Logistics / Pallet Label",
+      "category": "gs1_logistics",
+      "media_type": "direct_thermal_or_thermal_transfer",
+      "width_in": 4.0,
+      "height_in": 6.0,
+      "width_mm": 101.6,
+      "height_mm": 152.4,
+      "typical_use": "Walmart, Target, Home Depot, Amazon Vendor Central EDI 856 ASN pallet and master carton labels",
+      "recommended_by_203": 4,
+      "recommended_by_300": 6,
+      "notes": "GS1 logistics minimum X-dimension is 0.495 mm (19.5 mil) and minimum bar height is 32 mm (1.25 in): requires ^BY4 at 203 DPI or ^BY6 at 300 DPI.",
+      "dots_203_dpi": {
+        "width": 812,
+        "height": 1218
+      },
+      "dots_8_dpmm": {
+        "width": 813,
+        "height": 1219
+      },
+      "dots_300_dpi": {
+        "width": 1200,
+        "height": 1800
+      },
+      "dots_12_dpmm": {
+        "width": 1219,
+        "height": 1829
+      },
+      "dots_600_dpi": {
+        "width": 2400,
+        "height": 3600
+      },
+      "dots_24_dpmm": {
+        "width": 2438,
+        "height": 3658
+      }
+    },
+    {
+      "format_id": "shipping_doc_tab_4x675_in",
+      "name": "4x6.75 in Shipping Label with Tear-Off Doc Tab",
+      "category": "carrier_shipping",
+      "media_type": "direct_thermal_roll",
+      "width_in": 4.0,
+      "height_in": 6.75,
+      "width_mm": 101.6,
+      "height_mm": 171.45,
+      "typical_use": "FedEx and UPS pick-pack doc-tab labels with 0.75 in top or bottom order summary stub",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Adds 152 dots (203 DPI) or 225 dots (300 DPI) of vertical height for perforated packing slip stub.",
+      "dots_203_dpi": {
+        "width": 812,
+        "height": 1370
+      },
+      "dots_8_dpmm": {
+        "width": 813,
+        "height": 1372
+      },
+      "dots_300_dpi": {
+        "width": 1200,
+        "height": 2025
+      },
+      "dots_12_dpmm": {
+        "width": 1219,
+        "height": 2057
+      },
+      "dots_600_dpi": {
+        "width": 2400,
+        "height": 4050
+      },
+      "dots_24_dpmm": {
+        "width": 2438,
+        "height": 4115
+      }
+    },
+    {
+      "format_id": "carton_4x2_in",
+      "name": "4x2 in Carton / Shelf / Warehouse Bin Label",
+      "category": "warehouse_carton",
+      "media_type": "direct_thermal_or_thermal_transfer",
+      "width_in": 4.0,
+      "height_in": 2.0,
+      "width_mm": 101.6,
+      "height_mm": 50.8,
+      "typical_use": "Warehouse rack location barcodes, inner carton GTIN-14 labels, work-in-process routing",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Wide horizontal span accommodates 14-digit GTIN or long SKU barcodes plus large human-readable bay codes.",
+      "dots_203_dpi": {
+        "width": 812,
+        "height": 406
+      },
+      "dots_8_dpmm": {
+        "width": 813,
+        "height": 406
+      },
+      "dots_300_dpi": {
+        "width": 1200,
+        "height": 600
+      },
+      "dots_12_dpmm": {
+        "width": 1219,
+        "height": 610
+      },
+      "dots_600_dpi": {
+        "width": 2400,
+        "height": 1200
+      },
+      "dots_24_dpmm": {
+        "width": 2438,
+        "height": 1219
+      }
+    },
+    {
+      "format_id": "fba_fnsku_225x125_in",
+      "name": "2.25x1.25 in Amazon FBA FNSKU Thermal Label",
+      "category": "amazon_fba",
+      "media_type": "direct_thermal_roll",
+      "width_in": 2.25,
+      "height_in": 1.25,
+      "width_mm": 57.15,
+      "height_mm": 31.75,
+      "typical_use": "High-volume Amazon FBA prep centers and private-label item FNSKU labeling",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Most popular single-roll thermal FBA FNSKU size; leaves 0.41 in (203 DPI ^BY2) or 0.40 in (300 DPI ^BY3) quiet zones on each side for 10-char FNSKU.",
+      "dots_203_dpi": {
+        "width": 457,
+        "height": 254
+      },
+      "dots_8_dpmm": {
+        "width": 457,
+        "height": 254
+      },
+      "dots_300_dpi": {
+        "width": 675,
+        "height": 375
+      },
+      "dots_12_dpmm": {
+        "width": 686,
+        "height": 381
+      },
+      "dots_600_dpi": {
+        "width": 1350,
+        "height": 750
+      },
+      "dots_24_dpmm": {
+        "width": 1372,
+        "height": 762
+      }
+    },
+    {
+      "format_id": "fba_fnsku_3x1_in",
+      "name": "3x1 in Amazon FBA Long-Title Thermal Label",
+      "category": "amazon_fba",
+      "media_type": "direct_thermal_roll",
+      "width_in": 3.0,
+      "height_in": 1.0,
+      "width_mm": 76.2,
+      "height_mm": 25.4,
+      "typical_use": "Amazon FBA items requiring wider quiet zones or longer SKU title lines",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Upper boundary of Amazon FBA standard small barcode width; matches Avery 5160 vertical pitch (1.0 in).",
+      "dots_203_dpi": {
+        "width": 609,
+        "height": 203
+      },
+      "dots_8_dpmm": {
+        "width": 610,
+        "height": 203
+      },
+      "dots_300_dpi": {
+        "width": 900,
+        "height": 300
+      },
+      "dots_12_dpmm": {
+        "width": 914,
+        "height": 305
+      },
+      "dots_600_dpi": {
+        "width": 1800,
+        "height": 600
+      },
+      "dots_24_dpmm": {
+        "width": 1829,
+        "height": 610
+      }
+    },
+    {
+      "format_id": "asset_barcode_2x1_in",
+      "name": "2x1 in Compact FNSKU / QR Asset Tag",
+      "category": "amazon_fba_and_asset",
+      "media_type": "direct_thermal_or_poly_thermal_transfer",
+      "width_in": 2.0,
+      "height_in": 1.0,
+      "width_mm": 50.8,
+      "height_mm": 25.4,
+      "typical_use": "Minimum Amazon FBA barcode size, small retail SKU tags, IT hardware QR asset tags",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Tightest standard FBA label: 10-char Code 128 FNSKU at ^BY2 (203 DPI) consumes 290/406 dots leaving 58 dots (0.286 in) per side\u2014just above the 0.25 in quiet-zone floor.",
+      "dots_203_dpi": {
+        "width": 406,
+        "height": 203
+      },
+      "dots_8_dpmm": {
+        "width": 406,
+        "height": 203
+      },
+      "dots_300_dpi": {
+        "width": 600,
+        "height": 300
+      },
+      "dots_12_dpmm": {
+        "width": 610,
+        "height": 305
+      },
+      "dots_600_dpi": {
+        "width": 1200,
+        "height": 600
+      },
+      "dots_24_dpmm": {
+        "width": 1219,
+        "height": 610
+      }
+    },
+    {
+      "format_id": "avery_5160_cell_2625x1_in",
+      "name": "Avery 5160 Single Cell (2.625x1.0 in, 30-Up US Letter)",
+      "category": "amazon_fba_sheet",
+      "media_type": "laser_inkjet_sheet_30_up",
+      "width_in": 2.625,
+      "height_in": 1.0,
+      "width_mm": 66.675,
+      "height_mm": 25.4,
+      "typical_use": "Amazon Seller Central default 30-up US Letter FNSKU PDF sheets (Avery 5160 / 8160 / 5260)",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Printed on 8.5x11 in sheet (3 cols x 10 rows); MUST print at 100% / Actual Size to prevent cumulative vertical drift across rows 7-10.",
+      "dots_203_dpi": {
+        "width": 533,
+        "height": 203
+      },
+      "dots_8_dpmm": {
+        "width": 533,
+        "height": 203
+      },
+      "dots_300_dpi": {
+        "width": 788,
+        "height": 300
+      },
+      "dots_12_dpmm": {
+        "width": 800,
+        "height": 305
+      },
+      "dots_600_dpi": {
+        "width": 1575,
+        "height": 600
+      },
+      "dots_24_dpmm": {
+        "width": 1600,
+        "height": 610
+      }
+    },
+    {
+      "format_id": "us_letter_sheet_85x11_in",
+      "name": "US Letter 8.5x11 in Full Sheet (Avery 5160 30-Up Carrier)",
+      "category": "sheet_media",
+      "media_type": "laser_inkjet_sheet",
+      "width_in": 8.5,
+      "height_in": 11.0,
+      "width_mm": 215.9,
+      "height_mm": 279.4,
+      "typical_use": "Full-page PDF imposition for 30-up Avery 5160 FBA FNSKU sheets and 2-up shipping sheets",
+      "recommended_by_203": 2,
+      "recommended_by_300": 3,
+      "notes": "Not for 4-inch thermal printers; included as exact coordinate canvas reference for PDF/SVG 30-up sheet generators.",
+      "dots_203_dpi": {
+        "width": 1726,
+        "height": 2233
+      },
+      "dots_8_dpmm": {
+        "width": 1727,
+        "height": 2235
+      },
+      "dots_300_dpi": {
+        "width": 2550,
+        "height": 3300
+      },
+      "dots_12_dpmm": {
+        "width": 2591,
+        "height": 3353
+      },
+      "dots_600_dpi": {
+        "width": 5100,
+        "height": 6600
+      },
+      "dots_24_dpmm": {
+        "width": 5182,
+        "height": 6706
+      }
+    }
+  ]
+}
