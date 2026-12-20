@@ -102,3 +102,11 @@ All specifications, barcode rules, and dimensional thresholds in this dataset we
 10. **Zebra Support Community & ZPL II Knowledge Base:** [https://supportcommunity.zebra.com/s/](https://supportcommunity.zebra.com/s/)
 11. **ISO/IEC 15417 — Information Technology — Code 128 Barcode Symbology Specification (iTeh Standards Catalog):** [https://standards.iteh.ai/catalog/standards/iso/780c17f7-5e1e-44ec-a6c9-3962e0871001/iso-iec-15417-2007](https://standards.iteh.ai/catalog/standards/iso/780c17f7-5e1e-44ec-a6c9-3962e0871001/iso-iec-15417-2007)
 12. **ShipEngine Official Documentation — Carrier Shipping Label Formats (PDF / PNG / ZPL):** [https://www.shipengine.com/docs/labels/create-a-label/](https://www.shipengine.com/docs/labels/create-a-label/)
+
+---
+
+## More Open Datasets & WindSeed All-Access Pro
+
+- **[2026 Verified 500 Paid Micro-SaaS Database](https://windseed.app/niche-database?from=gh-zpl-dataset)** — Live pricing tiers, billing models & backlink signals (25-row free preview + CSV/JSON).
+- **[2026 Verified 300 Paid Chrome Extensions & iOS Apps](https://windseed.app/app-niches-database?from=gh-zpl-dataset)** — Paid extensions & US paid iOS apps with 60 under-4.2★ opportunity gaps.
+- **[WindSeed All-Access Pro ($9 One-Time)](https://windseed.app/pricing?from=gh-zpl-dataset)** — Early-bird lifetime pass unlocking Pro exports across 35+ local web tools and both 2026 CSV databases.
